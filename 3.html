@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Надтай болзох уу?</title>
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      color: #ff69b4;
+      text-align: center;
+      padding: 50px;
+      animation: fadeIn 1s ease-in;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 40px;
+      animation: floatText 3s infinite ease-in-out;
+    }
+
+    button {
+      font-size: 1.5em;
+      padding: 10px 30px;
+      margin: 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+
+    button:hover {
+      animation: wiggle 0.5s ease-in-out;
+    }
+
+    #yes {
+      background-color: #ffb6c1;
+      color: white;
+    }
+
+    #yes:hover {
+      background-color: #ff69b4;
+    }
+
+    #no {
+      background-color: #ffc0cb;
+      color: white;
+      position: absolute;
+    }
+
+    #plan {
+      display: none;
+      margin-top: 50px;
+      animation: fadeInSlow 1s ease forwards;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      font-size: 1.2em;
+    }
+
+    /* Animation styles */
+    @keyframes floatText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes wiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(5deg); }
+      50% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInSlow {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Надтай болзох уу? 💖</h1>
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+
+  <div id="plan">
+    <h2>✨ Болзоо төлөвлөгөө ✨</h2>
+    <ul>
+      <li>🍿 Кино үзнэ</li>
+      <li>🍜 Хоол иднэ</li>
+      <li>🚶 Алхана</li>
+      <li>🏠 Гэрт очоод хоолоо шингээнэ</li>
+    </ul>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const plan = document.getElementById('plan');
+
+    yesBtn.addEventListener('click', () => {
+      plan.style.display = 'block';
+      plan.style.animation = 'fadeInSlow 1s ease forwards';
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+  </script>
+</body>
+</html>
